@@ -1,0 +1,293 @@
+/* The roll-up in its own section, form errors, scale, spacing and section layouts. Loaded last. */
+
+/* Contact form: messages under the fields. The status line stays in the page while empty, so screen readers know it. */
+.field-box.all { grid-column: 1 / -1; }
+.field-box { min-width: 0; }
+.field { align-content: start; }
+.field-error { font-size: max(14px, calc(var(--u) * 0.875)); line-height: 1.4; color: var(--c3); }
+.field-error:not(:empty) { margin-top: 0.4em; }
+.field input[aria-invalid="true"] { border: 2px solid var(--c3); }
+.form-status:empty { display: block; }
+
+/* Hero: 80 % of the screen, so the next section shows below it */
+.scene.scene { min-height: 80svh; }
+
+/* what happens after the click, under the main button */
+.pitch .after.after { margin-top: 1em; font-size: max(14px, 0.8em); }
+
+/* Hero buttons: the main one closes (contact form), the plain one leads to the steps and fills on hover */
+.pitch .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2.4rem; }
+.pitch .cta-row .btn { margin-top: 0; }
+.pitch .cta-row .btn-ghost { color: #fffcf6; background: transparent; }
+@media (hover: hover) { .pitch .cta-row .btn-ghost:hover { color: #000; background: #fffcf6; } }
+@media (max-width: 767px) { .pitch .cta-row { margin-top: 1.6rem; } }
+@media (min-width: 1024px) { .pitch .cta-row { margin-top: 3.2rem; } }
+
+/* Scale and space. On desktop one number drives every size: the root is 6.6 px on a 1536 px wide screen and grows to
+   8.2 px at 1920 px, so both show the same composition. Sizes are in rem; reading text has a floor in px. */
+:root { --section: 124px; --block: 48px; --page: 75rem; }
+main > section#co-firmy-chteji { padding-top: 48px; }
+@media (min-width: 1024px) {
+    :root { --page: min(109.4rem, 86vw); --section: 25.4rem; --block: 9.4rem; }
+    html { font-size: clamp(41%, 0.4267vw, 51.2%); }
+    body { font-size: max(13px, 1.465rem); }
+    main > section#co-firmy-chteji { padding-top: 6.25rem; }
+    .wrap { max-width: var(--page); }
+    main > section, footer { padding-inline: 0; }
+    .steps .wrap { padding-inline: 0; }
+    .scene.scene { padding-inline: calc((100% - var(--page)) / 2); }
+    .pitch h1 { font-size: 6.2rem; }
+    .pitch p { font-size: max(14px, 1.66rem); margin-top: 2.4rem; }
+    .pitch .btn { margin-top: 3.2rem; }
+    .btn, .pitch .btn { font-size: max(13px, 1.465rem); min-height: 4.3rem; }
+    .menu a:not(.btn) { font-size: max(13px, 1.465rem); }
+    .lead { font-size: max(14px, 1.5625rem); margin-top: 1.5em; }
+    .lk { --e: 3.52rem; }
+    small, .small, .get small, .want thead th, .field-error { font-size: max(12px, 1.27rem); }
+    .field { font-size: max(12px, 1.37rem); }
+    .field input, .field textarea { font-size: max(13px, 1.465rem); min-height: 4.3rem; }
+    .want tbody th, .want td { padding-block: 2.5rem; }
+    .faq summary { padding-block: 2.5rem; }
+    .price > div { padding-top: 2.5rem; }
+    .rail .hang, .band-row .band { zoom: 0.7; }
+    .band-row.three { gap: 3.1rem; }
+}
+@media (min-width: 1720px) { .rail .hang, .band-row .band { zoom: 0.8; } }
+
+/* Layout: two-column sections share one split (5 : 7), so their right columns start on the same line */
+.section-title { max-width: 18em; }
+.steps .get { margin: 0; padding: 32px 0 0; max-width: 24em; text-align: left; line-height: 1.55; color: var(--text); }
+.rail .cb { min-height: 132px; }
+.price { display: grid; gap: 40px; margin-block: 0; }
+.price h3 { font-size: calc(var(--u) * 1.75); }
+.pay .btn { margin-top: 32px; }
+/* the empty status line stays for screen readers, but takes no room */
+.form-status:empty { position: absolute; }
+@media (max-width: 899px) {
+    .pay .split { display: grid; gap: var(--block); }
+    .step { align-items: flex-start; padding-inline: 5vw 0; overflow-x: visible; overflow-y: clip; }
+    .steps .get { padding: 24px 12px 0 0; }
+}
+@media (max-width: 520px) { .rail .cd { width: 39vw; } .rail .cb b { font-size: 24px; } }
+@media (min-width: 900px) {
+    .pay .split, .questions .wrap, .contact .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(48px, 7vw, 104px); align-items: start; }
+    .price { grid-template-columns: 1fr; gap: 48px; }
+    .step { align-items: flex-start; padding-right: 32px; }
+}
+@media (min-width: 1024px) {
+    .step { padding-right: 3.1rem; }
+    .steps .get { padding-top: 3.1rem; }
+    .pay .split, .questions .wrap, .contact .wrap { column-gap: 10.15rem; }
+    .price { gap: 4.7rem; }
+    .pay .btn { margin-top: 3.1rem; }
+    .card-form .form { grid-template-columns: 1fr 1fr; gap: 2.35rem; padding: 3.9rem; }
+}
+
+/* Contact: who answers and who it is for, beside the form */
+.contact .fits { margin-top: 1em; max-width: 36em; color: var(--text); }
+.contact h3 { margin-top: var(--block); }
+.people { display: grid; gap: 0; margin: 16px 0 0; }
+.people > div { display: grid; grid-template-columns: 5em 1fr; padding: 1em 0; border-top: 1px solid var(--hair); }
+.people dt { font-weight: 600; }
+.people dd { margin: 0; color: var(--text); }
+
+/* Straps that slide with the scroll (js/effects.js): the weave reaches past the edge, so it never runs out */
+[data-marquee] .band u { right: -45%; }
+
+/* The badges hang from an aluminium bar as wide as the content, like the bar on the roll-up. A line from edge to edge
+   would read as a divider between the heading and its badges. Every step draws its piece of the bar, so on a phone each row has its own. */
+.steps { --bar: 14px; }
+main > section.steps { overflow-x: clip; }
+.steps .wrap.wrap { padding-bottom: calc(var(--block) * 0.6); }
+.rail.rail { border: 0; padding: 0; margin-inline: 5%; overflow: visible; }
+.rail .step { position: relative; border: 0; padding-left: 0; padding-top: var(--bar); overflow: visible; clip-path: inset(-3px -100vw -100vh); }
+/* from the top: a dark cap at either end, the bar, its shadow */
+.rail .step::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--bar) + 8px); background: linear-gradient(#5a5b5d, #333436 60%, #222) var(--cap, -9px) 0 / 7px var(--bar) no-repeat, linear-gradient(#d9dadb, #f7f7f7 22%, #c6c8ca 52%, #96999c 86%, #7f8285) 0 0 / 100% var(--bar) no-repeat, linear-gradient(#0000003d, #0000) 0 100% / 100% 8px no-repeat; }
+.rail .step:first-child { --cap: 0; }
+.rail .step:last-child { --cap: 100%; }
+/* the strap goes around the bar */
+.rail .hang { --z: 1; z-index: 1; }
+.rail .hang::before { content: ""; position: absolute; z-index: 2; left: 50%; bottom: 100%; width: 46px; height: calc((var(--bar) + 3px) / var(--z)); margin: 0 0 -1px -23px; border-radius: 4px 4px 0 0; background: linear-gradient(#0007, #fff4 26%, #0000 55%, #0004), url(../images/weave.png) 50% 100% / 44px 120px, var(--sc); box-shadow: 2px 0 4px #0005, -1px 0 2px #0003; }
+@media (max-width: 899px) {
+    .rail .step:nth-child(odd) { --cap: 0; }
+    .rail .step:nth-child(even) { --cap: 100%; }
+    .rail .step:nth-child(1) .hang { --drop: 60px !important; }
+    .rail .step:nth-child(2) .hang { --drop: 88px !important; }
+    .rail .step:nth-child(3) .hang { --drop: 144px !important; }
+    .rail .step:nth-child(4) .hang { --drop: 172px !important; }
+}
+@media (min-width: 1024px) {
+    .steps { --bar: 1.4rem; }
+    .rail.rail { margin-inline: calc((100% - var(--page)) / 2); }
+    .rail .hang { --z: 0.7; }
+}
+@media (min-width: 1720px) { .rail .hang { --z: 0.8; } }
+
+/* Past events: a row of cards that is dragged or moved with the two buttons (Embla, started in js/main.js).
+   The row runs out past the right edge of the page, so the next card shows. Without the script it scrolls sideways. */
+main > section.events { overflow-x: clip; }
+.events-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+/* arrows lie on the row, level with the middle of the photos; an arrow with nowhere to go is hidden */
+.events-stage { position: relative; margin-top: var(--block); --card: 78vw; }
+.events-arrow { position: absolute; z-index: 2; top: calc(var(--card) / 3); display: none; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: #fffcf6d9; box-shadow: 0 1px 6px #0003; cursor: pointer; transition: opacity 0.3s ease, background-color 0.3s ease; }
+.events.is-ready .events-arrow { display: grid; }
+.events-arrow.prev { left: 12px; }
+.events-arrow.next { right: 12px; }
+.events-arrow svg { width: 40%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.events-arrow:disabled { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .events-arrow:hover { background: #fff; } }
+.events-view { margin: 0 calc(50% - 50vw) 0 0; overflow-x: auto; scrollbar-width: none; }
+.events-view::-webkit-scrollbar { display: none; }
+.events.is-ready .events-view { overflow: hidden; cursor: grab; }
+.events.is-ready .events-view:active { cursor: grabbing; }
+.events-row { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; touch-action: pan-y pinch-zoom; }
+.event { flex: 0 0 var(--card); min-width: 0; }
+.event:last-child { margin-right: 5vw; }
+.event-photo { position: relative; margin-bottom: 20px; border-radius: var(--radius); overflow: hidden; background: var(--night); }
+.event-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.event-photo::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(#0000, #000a); }
+.event-photo span { position: absolute; z-index: 1; left: 16px; bottom: 14px; font-size: max(13px, 0.875em); font-weight: 600; color: #fffcf6; }
+.event > p { color: var(--text); }
+.event .event-result { margin: 0.9em 0 0.3em; padding-top: 0.9em; border-top: 1px solid var(--hair); font-weight: 600; color: var(--ink); }
+.event-result b { margin-right: 0.15em; font-size: 2.2em; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--c1); }
+@media (min-width: 640px) { .events-stage { --card: 42vw; } }
+@media (min-width: 1024px) {
+    .events-row { gap: 3.1rem; }
+    .events-stage { --card: 44rem; }
+    .event:last-child { margin-right: calc((100vw - var(--page)) / 2); }
+    .event-photo { margin-bottom: 2.35rem; }
+    .event-photo span { left: 2rem; bottom: 1.6rem; }
+    .events-arrow.prev { left: 1.6rem; }
+    .events-arrow.next { right: 1.6rem; }
+}
+
+/* Why sponsors: four short paragraphs beside the roll-up, centred on its height */
+#co-firmy-chteji .lead { color: var(--ink); }
+#co-firmy-chteji .lead:last-of-type { font-weight: 600; }
+#co-firmy-chteji .btn { margin-top: 24px; }
+@media (min-width: 1024px) { #co-firmy-chteji .btn { margin-top: 2.35rem; } #co-firmy-chteji .lead { margin-top: 1.1em; } }
+
+/* Steps: under each badge, what the organiser gets from that step */
+.steps .get h3 { font-size: max(13px, 0.85em); font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.steps .get ul { margin: 0.6em 0 0; padding: 0; list-style: none; }
+.steps .get li { padding: 0.35em 0; line-height: 1.4; }
+
+/* Navbar button: gold everywhere, like the main button in the hero */
+.nav .menu-cta { color: var(--ink); background: var(--c2); }
+@media (hover: hover) { .nav .menu-cta:hover { color: var(--c2); background: var(--ink); } .nav.on-stage .menu-cta:hover { color: #000; background: #fff; } }
+
+/* First section: text only, in a wider column */
+#co-firmy-chteji .section-title { max-width: none; }
+#co-firmy-chteji .lead { max-width: 46em; }
+
+/* Price: one panel. The offer on the left reads price, setup fee, button, contents, example.
+   On the right the roll-up stands on a floor, as tall as the offer. */
+main > section.pay { margin-block: 0; padding-block: calc(var(--section) / 2); color: var(--ink); background: none; }
+.pay :focus-visible { outline-color: var(--c1); }
+
+/* Refresh, 27. 12. 2026: a wider page that the navbar shares, the display face on every section heading, bigger type,
+   white and grey sections in turn, a dark close. Everything above still applies unless it is changed here. */
+.section-title { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(2.3rem, 9.6vw, 3.1rem); line-height: 1; letter-spacing: -0.024em; }
+main > section#co-firmy-chteji, main > section.events { background: var(--paper); }
+.event-result b { font-family: var(--display); font-weight: 800; font-stretch: 80%; }
+
+/* First section: heading on the left, the text on the right with two sentences set large */
+main > section#co-firmy-chteji { padding-block: 72px; }
+#co-firmy-chteji .lead { max-width: 38em; margin-top: 1em; color: var(--text); }
+#co-firmy-chteji .story > .lead:first-child { margin-top: var(--block); }
+#co-firmy-chteji .lead.key { max-width: 24em; margin-block: 1.1em; font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+.story-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 2.2em; }
+#co-firmy-chteji .story-end .lead { margin: 0; font-weight: 600; color: var(--ink); }
+#co-firmy-chteji .story-end .btn { margin: 0; }
+
+#co-firmy-chteji .story > .lead:last-of-type { font-weight: 400; }
+
+/* the sections around the straps already bring their own space */
+.band-row.three { margin-block: 0; }
+
+/* Steps: badges hang at different heights, the lists under them start on one line */
+.rail .step:nth-child(odd) .get { margin-top: 28px; }
+
+/* Close: the contact section, the strap and the footer are one dark block */
+main > section.contact { color: var(--on-night); background: var(--night); }
+.contact .lead, .contact .fits { color: var(--on-night-soft); }
+.contact .card-form { color: var(--ink); }
+.band-row.last { background: var(--night); }
+footer { background: var(--night); --hole: var(--night); color: var(--on-night); }
+footer .lk { --hole: var(--night); }
+
+@media (min-width: 900px) {
+    #co-firmy-chteji .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(48px, 7vw, 104px); align-items: start; }
+    #co-firmy-chteji .story > .lead:first-child { margin-top: 0; }
+    .rail .step:nth-child(1) .get { margin-top: calc(84px * var(--badge)); }
+    .rail .step:nth-child(2) .get { margin-top: calc(56px * var(--badge)); }
+    .rail .step:nth-child(3) .get { margin-top: calc(28px * var(--badge)); }
+}
+.steps { --badge: 1; }
+@media (min-width: 1024px) {
+    :root { --page: min(160rem, 84vw); --section: 44rem; --block: 10rem; }
+    body { font-size: max(13px, 1.65rem); }
+    .nav { height: 8.4rem; padding-inline: calc((100% - var(--page)) / 2); }
+    .nav.is-stuck { height: 7.4rem; }
+    html { scroll-padding-top: 7.3rem; }
+    .menu a:not(.btn), .btn, .pitch .btn { font-size: max(13px, 1.6rem); }
+    .btn, .pitch .btn { min-height: max(38px, 5.2rem); }
+    .nav .btn { min-height: max(32px, 4.4rem); }
+    .section-title { font-size: 5.8rem; }
+    .lead { font-size: max(14px, 1.8rem); }
+    .pitch { width: min(60vw, 96rem); }
+    .pitch h1 { font-size: 9.6rem; }
+    .pitch p { font-size: max(14px, 2rem); }
+    main > section#co-firmy-chteji { padding-block: calc(var(--section) / 2); }
+    #co-firmy-chteji .wrap { column-gap: 10.15rem; }
+    #co-firmy-chteji .lead.key { font-size: 3.1rem; }
+    .steps { --badge: 0.62; }
+    .rail .hang { zoom: var(--badge); --z: var(--badge); }
+    .steps .get { font-size: max(13px, 1.55rem); }
+    .steps .get h3 { font-size: 1em; }
+    .band-row .band { zoom: 0.68; }
+    .field { font-size: max(13px, 1.5rem); }
+    .field input, .field textarea { font-size: max(13px, 1.6rem); min-height: max(38px, 5.2rem); }
+    .field-error { font-size: max(12px, 1.4rem); }
+    .events-stage { --card: 52rem; }
+    /* the row runs to the edge of the window, so its arrow sits there too */
+    .events-arrow.next { right: calc(50% - 50vw + 2.4rem); }
+    footer { padding-block: 9rem; }
+}
+@media (min-width: 1280px) { .steps { --badge: 0.76; } }
+@media (min-width: 1720px) { .steps { --badge: 0.92; } .band-row .band { zoom: 0.8; } }
+
+/* Price panel */
+.plan-card { display: grid; margin-top: var(--block); border-radius: var(--radius); overflow: hidden; background: var(--paper); box-shadow: var(--shadow); }
+.plan-offer { padding: 28px 24px 32px; }
+.plan-card h3 { font-size: 1.25rem; }
+.plan-price { margin-top: 0.8em; font-size: 1.125rem; line-height: 1.4; }
+.plan-price b { display: block; margin-bottom: 0.12em; font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: 5.6rem; line-height: 0.9; letter-spacing: -0.035em; color: var(--c1); }
+.plan-fee { margin-top: 0.5em; color: var(--text); }
+.plan-fee b { font-weight: 600; color: var(--ink); }
+.pay .plan-offer .btn { width: 100%; margin-top: 1.6em; }
+@media (hover: hover) { .btn-gold:hover, .plan-offer .btn-gold:hover { color: var(--c2); background: var(--ink); } }
+.plan-list { margin-top: 1.8em; }
+.plan-list li { display: flex; gap: 0.7em; align-items: baseline; padding: 0.3em 0; line-height: 1.4; }
+.plan-list svg { flex: none; width: 1em; height: 1em; translate: 0 0.15em; fill: none; stroke: var(--c1); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.plan-math { margin-top: 1.6em; padding-top: 1.4em; border-top: 1px solid var(--hair); font-size: max(12px, 0.9em); line-height: 1.5; color: var(--text); }
+.plan-stage { display: grid; place-items: end center; padding: 32px 0 24px; background: linear-gradient(#dde1e3, #e6e9ea 84%, #c9ced1 84%, #d8dcde); }
+/* the picture has room for a shadow on its left, so it is moved to look centred; the shadow fades before the edge */
+.plan-stage .wall { position: relative; inset: auto; width: min(76%, 320px); height: auto; aspect-ratio: 548 / 1072; translate: -6% 0; }
+.plan-stage .wall canvas { -webkit-mask-image: linear-gradient(90deg, #0000 4%, #000 23%); mask-image: linear-gradient(90deg, #0000 4%, #000 23%); }
+@media (min-width: 900px) { .plan-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (min-width: 1024px) {
+    .plan-offer { padding: 7.2rem 8rem; }
+    .plan-card h3 { font-size: max(15px, 2.3rem); }
+    .plan-price, .plan-fee { font-size: max(14px, 1.8rem); }
+    .plan-price b { font-size: 14rem; }
+    .plan-stage { padding: 5rem 0 4rem; }
+    .plan-stage .wall { width: auto; height: 76rem; }
+}
+
+/* Phones and tablets: more room between sections */
+@media (max-width: 1023px) { :root { --section: 176px; --block: 56px; } main > section#co-firmy-chteji { padding-block: calc(var(--section) / 2); } }
+
+/* One line under the price button, and the reason to write now beside the form */
+.plan-note { margin-top: 0.8em; text-align: center; font-size: max(13px, 0.9em); color: var(--text); }
+.contact .when { max-width: 30em; margin-top: 1.6em; font-weight: 600; color: var(--on-night); }

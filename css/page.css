@@ -1,0 +1,131 @@
+/* Sponzorna: type and the sections under the hero. Tokens: base.css */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; src: url("../fonts/bricolage-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; src: url("../fonts/bricolage-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mona Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/mona-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mona Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/mona-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-weight: 500 800; font-stretch: 75% 100%; font-display: swap; src: url("../fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-weight: 500 800; font-stretch: 75% 100%; font-display: swap; src: url("../fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+html { scroll-padding-top: 72px; }
+body { font-size: calc(var(--u) * 1.125); line-height: 1.6; overflow-x: clip; }
+.wrap { max-width: calc(var(--u) * 76); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.022em; line-height: 1.1; }
+.pitch h1 { font-family: var(--display); font-weight: 800; font-stretch: 80%; letter-spacing: -0.024em; }
+.section-title { max-width: 17em; font-size: clamp(var(--u) * 2, 3.6vw, var(--u) * 3.25); }
+h3 { font-size: calc(var(--u) * 1.45); line-height: 1.25; letter-spacing: -0.01em; }
+.lead { max-width: 36em; margin-top: 1.2em; font-size: calc(var(--u) * 1.25); line-height: 1.55; }
+.btn { box-sizing: border-box; min-height: calc(var(--u) * 3.25); padding: 0 calc(var(--u) * 1.5); border-radius: var(--radius-control); font-size: calc(var(--u) * 1.0625); font-weight: 600; line-height: 1.2; }
+.btn-gold { color: var(--ink); background: var(--c2); }
+@media (hover: hover) { .btn-gold:hover { color: var(--ink); background: #fff; } }
+
+/* Navbar: the logo is a badge */
+.nav .logo { display: block; line-height: 0; }
+.lk { --e: 38px; --hole: var(--ground); vertical-align: top; }
+.nav.on-stage .lk { --hole: #17120f; }
+.on-stage .menu a:not(.btn) { color: #fffcf6; }
+@media (max-width: 1023px) { .on-stage .menu a:not(.btn) { color: var(--ink); } }
+.menu a:not(.btn) { font-size: 1rem; font-weight: 500; }
+.on-stage .menu-cta { color: #000; background: var(--c2); }
+@media (min-width: 1024px) {
+    .menu a:not(.btn) { font-size: 1.25rem; transition: opacity 0.3s ease, visibility 0.3s; }
+    .lk { --e: 44px; }
+}
+
+/* Hero: the partner wall (js/wall.js). The buttons are for keyboard and screen readers; the canvas shows their focus. */
+/* The roll-up is taller than the hero: its base and feet sit below the bottom edge, so it never seems to float over the film. */
+.wall { position: absolute; z-index: 1; top: 4.5rem; bottom: -12.5%; right: 3vw; width: 40vw; }
+.wall canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.wall-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1023px) { .wall { width: 47vw; right: 1vw; } }
+@media (max-width: 767px) {
+    .wall { inset: 68px 5vw auto; width: auto; height: 43svh; }
+    .scene.scene { padding-bottom: 72px; }
+}
+
+/* Straps: three between sections, one above the footer */
+.band-row { overflow: hidden; padding-bottom: 20px; }
+.band-row .band span { margin-left: -70px; }
+.band-row.three { display: grid; gap: 26px; margin-block: calc(var(--section) / 2); }
+.band-row.three .band:nth-child(2) span { margin-left: -190px; }
+.band-row.three .band:nth-child(3) span { margin-left: -130px; }
+.band-row.last { padding: 0; }
+
+/* What companies want: a plain two-column list */
+.want { width: 100%; margin-top: var(--block); border-collapse: collapse; text-align: left; }
+.want thead th { padding: 0 0 0.9rem; font-size: calc(var(--u) * 0.875); font-weight: 500; color: var(--text); }
+.want tbody th, .want td { padding: calc(var(--u) * 1.5) 0; border-top: 1px solid var(--hair); vertical-align: baseline; }
+.want tbody tr:last-child > * { border-bottom: 1px solid var(--hair); }
+.want tbody th { width: 41%; padding-right: 2rem; font-size: calc(var(--u) * 1.45); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+@media (max-width: 767px) {
+    .want thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .want tr, .want tbody th, .want td { display: block; width: auto; }
+    .want tbody th, .want tbody tr:last-child th { padding: 1.4rem 0 0.4rem; border-bottom: 0; }
+    .want td { padding: 0 0 1.4rem; border-top: 0; }
+}
+
+/* Steps: four badges hang from one black rail */
+main > section.steps { padding-inline: 0; }
+.steps .wrap { padding: 0 5% var(--block); }
+.rail { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 3vw; border-top: 12px solid var(--night); overflow: hidden; }
+.step { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.get { margin-top: auto; padding: 3.2rem 0.5rem 0.5rem; text-align: center; line-height: 1.25; }
+.get small { display: block; font-size: calc(var(--u) * 0.875); color: var(--text); }
+.get b { font-weight: 600; }
+.steps .after { padding: var(--block) 5% 0; text-align: center; }
+@media (max-width: 899px) {
+    /* two rows, so each row gets its own rail */
+    .rail { grid-template-columns: 1fr 1fr; row-gap: 3rem; padding: 0; border-top: 0; }
+    .step { padding-inline: 2vw; border-top: 12px solid var(--night); overflow: hidden; }
+    .get { padding-top: 2.2rem; }
+    .rail .hang { --drop: 44px !important; }
+    .step:nth-child(even) .hang { --drop: 72px !important; }
+}
+@media (max-width: 520px) {
+    .rail .cd { width: 43vw; }
+    .rail .cb { min-height: 128px; padding: 18px 8px; gap: 8px; }
+    .rail .cb b { font-size: 27px; }
+    .rail .cb small, .rail .ch { font-size: 13.5px; }
+}
+
+/* Price: the one dark section under the hero */
+main > section.pay { margin-block: calc(var(--section) / 2); padding-block: calc(var(--section) * 0.7); color: var(--on-night); background: var(--night); }
+.pay .lead, .price p { color: var(--on-night-soft); }
+.pay :focus-visible { outline-color: var(--c2); }
+.price { display: grid; gap: 1.5rem; margin-block: var(--block); }
+.price > div { padding-top: 1.4rem; border-top: 1px solid #fffcf64d; }
+.price p { margin-top: 0.5em; max-width: 28em; }
+.price > span { font-size: calc(var(--u) * 2.5); line-height: 1; color: var(--on-night-soft); }
+.pay .btn { margin-top: 2.4rem; }
+@media (min-width: 900px) {
+    .price { grid-template-columns: 1fr auto 1fr; gap: 3.5rem; }
+    .price > span { align-self: center; }
+}
+
+/* Questions */
+.faq { max-width: none; margin-inline: 0; border-top: 1px solid var(--hair); }
+.faq details { border-color: var(--hair); }
+.faq summary { align-items: center; padding: calc(var(--u) * 1.5) 0; font-size: calc(var(--u) * 1.45); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.faq summary::after { font-size: 1.2em; font-weight: 400; }
+.faq details p { max-width: 38em; padding: 0 0 1.6em; }
+@media (min-width: 900px) {
+    .questions .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+    .questions .faq { margin-top: 0; }
+}
+
+/* Contact */
+.contact .wrap { display: grid; gap: var(--block) 4rem; align-items: start; }
+@media (min-width: 900px) { .contact .wrap { grid-template-columns: 1fr 1.1fr; } }
+.card-form { border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+.card-form .form { max-width: none; margin: 0; padding: clamp(24px, 4vw, 40px); }
+.field { font-size: var(--u); }
+.field input, .field textarea { box-sizing: border-box; width: 100%; min-height: calc(var(--u) * 3.25); padding: 0.7em 0.9em; border: 1px solid var(--line); border-radius: var(--radius-control); font: inherit; font-size: calc(var(--u) * 1.0625); font-weight: 400; color: var(--ink); background: #fff; }
+.field textarea { display: block; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 3px solid var(--c1); outline-offset: 1px; border-color: var(--line); box-shadow: none; }
+.field.all { grid-column: 1 / -1; }
+.nw { white-space: nowrap; }
+.card-form .btn { justify-self: start; }
+.form-status { text-align: left; }
+
+footer { padding: 3.5rem 5% 4rem; }
+footer .wrap { display: grid; gap: 1.6rem; justify-items: start; }
+.credits { max-width: 60em; }
