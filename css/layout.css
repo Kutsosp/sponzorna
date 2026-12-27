@@ -300,3 +300,22 @@ footer .lk { --hole: var(--night); }
     .contact .card-form .form { grid-template-columns: minmax(0, 1fr); }
     .contact .card-form .btn { justify-self: stretch; }
 }
+
+/* Who it is for: the yes list on a white card, the no list plain beside it */
+main > section.fit { margin-block: 0; padding-block: calc(var(--section) / 2); background: none; }
+.fit-cols { display: grid; gap: 24px; margin-top: var(--block); }
+.fit-cols > div { padding: 28px 24px 32px; border-radius: var(--radius); }
+.fit-yes { background: var(--paper); box-shadow: var(--shadow); }
+.fit-no { border: 1px solid var(--hair); color: var(--text); }
+.fit h3 { font-size: 1.5rem; color: var(--ink); }
+.fit ul { margin-top: 1em; }
+.fit li { display: flex; gap: 0.8em; align-items: baseline; padding: 0.45em 0; line-height: 1.45; }
+.fit svg { flex: none; width: 1em; height: 1em; translate: 0 0.15em; fill: none; stroke: var(--c1); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fit-no svg { stroke: var(--text); }
+@media (min-width: 900px) { .fit-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (min-width: 1024px) {
+    .fit-cols { gap: 3.9rem; }
+    .fit-cols > div { padding: 5.6rem 6rem; }
+    .fit h3 { font-size: 3.1rem; }
+    .fit li { font-size: max(14px, 1.8rem); }
+}
