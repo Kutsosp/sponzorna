@@ -319,3 +319,6 @@ main > section.fit { margin-block: 0; padding-block: calc(var(--section) / 2); b
     .fit h3 { font-size: 3.1rem; }
     .fit li { font-size: max(14px, 1.8rem); }
 }
+
+/* The first heading shows under the hero before any scrolling: the hero takes 80 % of the screen height, this gap 5 % */
+main > section#co-firmy-chteji { padding-top: clamp(24px, 5svh, 56px); }
