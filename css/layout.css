@@ -322,3 +322,17 @@ main > section.fit { margin-block: 0; padding-block: calc(var(--section) / 2); b
 
 /* The first heading shows under the hero before any scrolling: the hero takes 80 % of the screen height, this gap 5 % */
 main > section#co-firmy-chteji { padding-top: clamp(24px, 5svh, 56px); }
+
+/* Footer: brand and links on the first row, year and video sources on the second */
+.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 2rem 4rem; width: 100%; }
+.foot-top p { margin-top: 1em; color: var(--on-night-soft); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 0 1.8em; }
+.foot-nav a { padding: 0.5em 0; color: var(--on-night); text-decoration: none; }
+.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0.5rem 4rem; width: 100%; padding-top: 1.4em; border-top: 1px solid #fffcf62e; font-size: max(13px, 0.875em); color: var(--on-night-soft); }
+.foot-end summary { cursor: pointer; }
+.foot-end details[open] { max-width: 44em; }
+.foot-end details p, .foot-end li { margin-top: 0.6em; }
+.foot-end a { color: inherit; }
+footer :focus-visible { outline-color: var(--c2); }
+@media (hover: hover) { .foot-nav a:hover, .foot-end a:hover, .foot-end summary:hover { color: var(--c2); } }
+@media (min-width: 1024px) { footer .wrap { gap: 4rem; } }
