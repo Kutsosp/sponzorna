@@ -291,3 +291,12 @@ footer .lk { --hole: var(--night); }
 /* One line under the price button, and the reason to write now beside the form */
 .plan-note { margin-top: 0.8em; text-align: center; font-size: max(13px, 0.9em); color: var(--text); }
 .contact .when { max-width: 30em; margin-top: 1.6em; font-weight: 600; color: var(--on-night); }
+
+/* Contact form: one narrow column, its right edge on the page edge */
+.contact .card-form { width: 100%; max-width: 30rem; }
+@media (min-width: 900px) { .contact .card-form { justify-self: end; max-width: 420px; } }
+@media (min-width: 1024px) {
+    .contact .card-form { max-width: max(380px, 68rem); }
+    .contact .card-form .form { grid-template-columns: minmax(0, 1fr); }
+    .contact .card-form .btn { justify-self: stretch; }
+}
